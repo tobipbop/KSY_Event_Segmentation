@@ -215,11 +215,17 @@ def plot_individual_stops(clean_df: pd.DataFrame):
 # 3. Hypotéza 2: Fyzický pohyb vs. kontextuální / komunikační popisky
 # ---------------------------------------------------------------------------
 CONTEXT_KEYWORDS = [
-    "mluv", "hovor", "konverzac", "odmit", "zamit", "nesouhlas", "odpor", "vysvetl",
-    "odpovid", "povid", "komunik", "reag", "utne", "popich", "naznac", "signaliz",
-    "zakaznik", "servir", "vymen", "prehoz", "donastav", "pokrac", "dalsi", "kontext",
-    "rozlouc", "pozdrav", "souhlas", "otazk", "zept", "diskus", "debat", "hadk", "styk",
-    "konec", "zacatek", "priprav", "hotov",
+    # 1. Nesouhlas, odmítnutí, odpor, obrana, hádka, spor, utnutí konverzace, popíchnutí
+    "odmit", "zamit", "nesouhlas", "odpor", "se brani", "obhaj", "utne", "utnuti",
+    "popich", "hadk", "odmlouv", "do utoku", "neveri",
+    # 2. Přesvědčování, naléhání, omluva, vysvětlování, souhlas, návrh, smíření
+    "presvedc", "naleh", "omlouv", "omluv", "vysvetl", "nebere",
+    "ne znamena ne", "nenecha", "ji ne", "souhlas", "navrh", "smiren",
+    # 3. Emoce, vnitřní stavy a vztahová interpretace
+    "nastvan", "je to jedno", "skoncil s ni", "chce zpatky", "zlobi",
+    "nervoz", "rozpak", "flirt", "intim",
+    # 4. Sociální role a kontext obsluhy (Video 6 – Objednávka v čajovně)
+    "zakaznik", "host", "servis", "naservirov", "servir",
 ]
 
 
