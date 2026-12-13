@@ -1,0 +1,8 @@
+﻿Video,Úloha,Délka (s),Celkem zastavení,Zastavení / osoba,Zastavení / min,Práh konsenzu (%),Konsenzuální vrcholy,Shoda r (průměr),Shoda r (SD)
+Uvaření obědu,Značkování,67.0,229,10.9,9.8,44,8,0.32,0.14
+Objednávka v kavárně,Značkování,81.7,204,9.7,7.1,37,10,0.38,0.15
+Fotbal,Značkování,34.5,123,5.9,10.2,47,6,0.41,0.17
+Drinky v baru,Značkování,26.7,93,4.4,10.0,44,3,0.21,0.19
+Trouba,Značkování + pojmenování,32.2,168,8.0,14.9,57,4,0.41,0.14
+Objednávka v čajovně,Značkování + pojmenování,75.6,222,10.6,8.4,40,11,0.28,0.11
+Intimní konverzace,Značkování + pojmenování,34.9,145,6.9,11.9,49,6,0.28,0.17
