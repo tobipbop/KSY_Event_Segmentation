@@ -1,6 +1,6 @@
 ﻿Video,Model,Rodina,Popisků,Kontextuální %
 Intimní konverzace,CHAT GPT (FREE VERSION),ChatGPT,7,0.0
-Intimní konverzace,CHAT GPT PRO HIGH THINK LEVEL,ChatGPT,11,0.0
+Intimní konverzace,CHAT GPT high,ChatGPT,11,0.0
 Intimní konverzace,CHAT GPT instant,ChatGPT,8,0.0
 Intimní konverzace,CHAT GPT medium,ChatGPT,11,0.0
 Intimní konverzace,GEMINI 4 HYDROGEN,Gemini,10,0.0
@@ -10,12 +10,20 @@ Intimní konverzace,CLAUDE HAIKU 5.5 HIGH,Claude,14,0.0
 Intimní konverzace,CLAUDE OPUS 5.5 HIGH,Claude,12,0.0
 Intimní konverzace,GROK FAST,Grok,8,0.0
 Trouba,CHAT GPT (FREE VERSION),ChatGPT,13,0.0
+Trouba,CHAT GPT high,ChatGPT,14,0.0
+Trouba,CHAT GPT instant,ChatGPT,13,0.0
+Trouba,CHAT GPT medium,ChatGPT,11,0.0
 Trouba,GEMINI 4 HYDROGEN,Gemini,8,0.0
 Trouba,GEMINI 4 NEON,Gemini,8,0.0
+Trouba,GEMINI AUTO,Gemini,9,0.0
 Trouba,CLAUDE OPUS 5.5 HIGH,Claude,10,0.0
 Trouba,GROK FAST,Grok,12,0.0
 Objednávka v čajovně,CHAT GPT (FREE VERSION),ChatGPT,8,12.5
+Objednávka v čajovně,CHAT GPT high,ChatGPT,21,4.8
+Objednávka v čajovně,CHAT GPT instant,ChatGPT,12,16.7
+Objednávka v čajovně,CHAT GPT medium,ChatGPT,15,6.7
 Objednávka v čajovně,GEMINI 4 HYDROGEN,Gemini,6,0.0
 Objednávka v čajovně,GEMINI 4 NEON,Gemini,6,16.7
+Objednávka v čajovně,GEMINI AUTO,Gemini,5,0.0
 Objednávka v čajovně,CLAUDE HAIKU 5.5 HIGH,Claude,9,22.2
 Objednávka v čajovně,GROK FAST,Grok,8,0.0
