@@ -19,9 +19,8 @@ H2: AI popisuje segmenty hlavně fyzicky, lidé více kontextově/interpretačn�
 
 DŮLEŽITÁ ROZHODNUTÍ (a proč)
 ----------------------------
-1) CUTOFF 19. 11. 2026 23:36:17 – starší data jsou ze staré verze aplikace,
-   kde byla prohozená videa 1 a 2 (ověřeno korelací rozložení značek).
-   Těchto 6 respondentů je proto vyřazeno.
+1) Před 19. 11. 2026 23:36:17 měla aplikace prohozená videa 1 a 2.
+   U starších záznamů proto zaměníme čísla 1 a 2 a zachováme respondenty.
 2) VIDEO_DUR – skutečné délky videí (změřeno ffprobe), ne poslední klik.
 3) Křivka hustoty (graf 1) = PODÍL RESPONDENTŮ, kteří mají značku do cca ±1 s
    (Gaussovo jádro, sigma = 1 s). Každý respondent přispívá max. 1,
@@ -59,7 +58,7 @@ labels_for_coding.csv           – všechny popisky + prázdný sloupec pro ru�
 
 LIMITACE
 --------
-21 respondentů, 7 videí, pevné pořadí videí pro všechny (pojmenování vždy
+7 videí, dvě varianty pořadí prvních dvou videí (pojmenování vždy
 až u videí 5–7), automatická klasifikace popisků.
 """
 import unicodedata
@@ -128,13 +127,20 @@ def load_and_clean_data(filepath: Path) -> pd.DataFrame:
         df = pd.read_excel(filepath, sheet_name="List 1", header=None)
         df.columns = names[:df.shape[1]]
         df["log_time"] = pd.to_datetime(df["log_time"])
-    df = df[df["log_time"] >= CUTOFF].copy()
 
     df["video_num"] = df["video_task"].str.extract(r"Video (\d+)").astype(int)
+    # Původní video_task zůstává pro kontrolu. Analýza používá video_num.
+    old = df["log_time"] < CUTOFF
+    swap = old & df["video_num"].isin([1, 2])
+    df.loc[swap, "video_num"] = df.loc[swap, "video_num"].map({1: 2, 2: 1})
+
     df["ts_num"] = pd.to_numeric(df["timestamp_sec"], errors="coerce")
     clean_df = df[df["ts_num"].notna()].copy()
     clean_df["video_name"] = clean_df["video_num"].map(VIDEO_NAMES)
-    # všichni účastníci nové verze (i ti, kdo u některého videa nedali žádnou značku)
+    print(f"Načteno řádků: {len(df)}, ze staré verze: {old.sum()}, "
+          f"z toho s prohozeným číslem videa: {swap.sum()}.")
+    print(f"Řádků bez platného času značky: {len(df) - len(clean_df)}.")
+    # všichni účastníci obou verzí (i ti, kdo u některého videa nedali žádnou značku)
     clean_df.attrs["participants"] = sorted(df["participant"].unique())
     return clean_df
 
@@ -357,7 +363,7 @@ def plot_agreement(agree_df: pd.DataFrame, n_p: int):
     ax.set_ylim(-0.18, 1.0)
     ax.axhline(0, color="gray", lw=0.8)
     ax.set_title(f"Segmentační shoda podle videa (Hypotéza 1) — n = {n_p}\n"
-                 "Korelace značek každého respondenta s průměrem ostatních (biny 1 s); sloupec = průměr ± SE",
+                 "Korelace značek každého respondenta s průměrem ostatních (biny 2 s); sloupec = průměr ± SE",
                  fontsize=11.5, fontweight="bold")
     sns.despine(left=True)
     plt.tight_layout()
@@ -503,10 +509,10 @@ def plot_semantic_analysis(clean_df: pd.DataFrame, kde_results: dict):
 if __name__ == "__main__":
     df_clean = load_and_clean_data(DATA_PATH)
     n_p = len(participants_of(df_clean))
-    print(f"Respondentů (nová verze experimentu): {n_p}, značek: {len(df_clean)}")
+    print(f"Respondentů celkem: {n_p}, značek: {len(df_clean)}")
 
     kde_res, summary_table = compute_kde_and_peaks(df_clean, sigma=1.0)
-    agree = compute_agreement(df_clean)
+    agree = compute_agreement(df_clean, bin_s=2.0)
     summary_table["Shoda r (průměr)"] = agree.groupby("video_num")["r"].mean().round(2).values
     summary_table["Shoda r (SD)"] = agree.groupby("video_num")["r"].std().round(2).values
 
